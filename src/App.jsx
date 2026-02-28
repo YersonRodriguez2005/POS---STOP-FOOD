@@ -6,6 +6,7 @@ import { generateId } from './utils/helpers';
 import ClientForm from './components/ClientForm';
 import ClientList from './components/ClientList';
 import AccountDetails from './components/AccountDetails';
+import logo from './assets/stop-food-blue.jpg';
 
 function App() {
   // Estado principal - guardado en localStorage
@@ -99,19 +100,57 @@ function App() {
   return (
     <div className="min-h-screen bg-linear-to-br from-gray-100 to-gray-200">
       {/* Header */}
-      <header className="bg-white shadow-md">
-        <div className="max-w-7xl mx-auto px-4 py-6">
-          <div className="flex items-center gap-3">
-            <FaStore className="text-3xl text-blue-600" />
-            <div>
-              <h1 className="text-3xl font-bold text-gray-800">
-                Sistema de Cuentas
-              </h1>
-              <p className="text-gray-600">Gestión de cuentas de clientes</p>
+      <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100 shadow-sm">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-24">
+          
+          {/* Lado Izquierdo: Logo y Título */}
+          <div className="flex items-center gap-5">
+            <div className="relative group">
+              {/* Efecto de brillo detrás del logo */}
+              <div className="absolute -inset-1 bg-blue-100 rounded-full blur opacity-25 group-hover:opacity-50 transition duration-300"></div>
+              <img 
+                src={logo} 
+                alt="Stop Food Logo" 
+                className="relative h-16 w-16 object-contain transition-transform duration-300 hover:scale-110"
+              />
+            </div>
+
+            <div className="flex flex-col">
+              <div className="flex items-center gap-2">
+                <h1 className="text-2xl font-extrabold tracking-tight text-gray-900">
+                  STOP <span className="text-blue-600">FOOD</span>
+                </h1>
+                <span className="px-2 py-0.5 text-xs font-semibold text-blue-700 bg-blue-50 rounded-full border border-blue-100">
+                  Admin
+                </span>
+              </div>
+              <p className="text-sm font-medium text-gray-500 italic">
+                Sistema de Gestión de Cuentas
+              </p>
             </div>
           </div>
+
+          {/* Lado Derecho: Acciones Rápidas (Simuladas) */}
+          <div className="flex items-center gap-4">
+            <div className="hidden sm:flex flex-col items-end mr-2">
+              <span className="text-sm font-bold text-gray-800">Panel de Control</span>
+              <span className="text-xs text-green-500 flex items-center gap-1">
+                <span className="h-1.5 w-1.5 bg-green-500 rounded-full animate-pulse"></span>
+                Servidor Activo
+              </span>
+            </div>
+            
+            <button className="h-10 w-10 rounded-full bg-gray-100 flex items-center justify-center hover:bg-blue-50 transition-colors border border-gray-200">
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+              </svg>
+            </button>
+          </div>
+
         </div>
-      </header>
+      </div>
+    </header>
 
       {/* Contenido Principal */}
       <main className="max-w-7xl mx-auto px-4 py-8">
