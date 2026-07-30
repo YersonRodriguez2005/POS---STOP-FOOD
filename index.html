@@ -1,12 +1,57 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>System POS - Stop Food</title>
+
+    <!-- 1. SEO Y METADATOS ESENCIALES -->
+    <title>Restaurant | Sistema POS y Caja</title>
+    <meta
+      name="description"
+      content="Sistema web avanzado para la gestión de mesas, pedidos y caja de tu restaurante."
+    />
+    <meta
+      name="keywords"
+      content="POS, restaurante, caja, facturación, comidas rápidas"
+    />
+    <meta name="author" content="Stop Food" />
+
+    <!-- 2. CONFIGURACIÓN MÓVIL Y UX -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+
+    <meta name="theme-color" content="#FB8500" />
+
+    <!-- 3. OPEN GRAPH (SOCIAL MEDIA & WHATSAPP) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Restaurant | Sistema de Caja" />
+    <meta
+      property="og:description"
+      content="Panel de administración y gestión de cuentas para tu restaurante."
+    />
+    <meta property="og:site_name" content="Restaurant POS" />
+
+    <!-- 4. FAVICONS (ICONO DE HAMBURGUESA NARANJA) -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='%23FB8500' d='M464 256H48a48 48 0 0 0 0 96h416a48 48 0 0 0 0-96zm16 128H32a16 16 0 0 0-16 16v16a64 64 0 0 0 64 64h352a64 64 0 0 0 64-64v-16a16 16 0 0 0-16-16zM256 0c-98.3 0-184.2 56-224 140.2-13 27.6-32 50.8-32 83.8h512c0-33-19-56.2-32-83.8C440.2 56 354.3 0 256 0z'/%3E%3C/svg%3E"
+    />
+
+    <!-- Icono especial para cuando guardan la web en la pantalla de inicio de un iPhone/iPad -->
+    <link
+      rel="apple-touch-icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='%23FB8500' d='M464 256H48a48 48 0 0 0 0 96h416a48 48 0 0 0 0-96zm16 128H32a16 16 0 0 0-16 16v16a64 64 0 0 0 64 64h352a64 64 0 0 0 64-64v-16a16 16 0 0 0-16-16zM256 0c-98.3 0-184.2 56-224 140.2-13 27.6-32 50.8-32 83.8h512c0-33-19-56.2-32-83.8C440.2 56 354.3 0 256 0z'/%3E%3C/svg%3E"
+    />
   </head>
   <body>
+    <!-- Mensaje de seguridad por si el navegador bloquea JavaScript -->
+    <noscript>
+      Para utilizar el Sistema POS de Stop Food, necesitas habilitar JavaScript
+      en tu navegador.
+    </noscript>
+
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

@@ -14,47 +14,59 @@ const AccountDetails = ({
   onAddPayment,
   onDeletePayment 
 }) => {
-  // Calcular saldo pendiente
   const total = cuenta.productos.reduce((sum, prod) => sum + prod.subtotal, 0);
   const abonado = cuenta.abonos.reduce((sum, abono) => sum + abono.monto, 0);
   const saldoPendiente = total - abonado;
 
   return (
-    <div>
-      {/* Botón para volver */}
-      <button
-        onClick={onBack}
-        className="mb-6 flex items-center gap-2 text-blue-600 hover:text-blue-800 font-semibold transition"
-      >
-        <FaArrowLeft />
-        Volver a la lista
-      </button>
-
-      {/* Resumen de la cuenta */}
-      <SummaryCard cuenta={cuenta} />
-
-      {/* Formulario para agregar productos */}
-      <ProductForm onAddProduct={onAddProduct} />
-
-      {/* Lista de productos */}
-      <div className="mb-6">
-        <ProductList 
-          productos={cuenta.productos} 
-          onDeleteProduct={onDeleteProduct}
-        />
+    <div className="flex flex-col gap-6">
+      {/* Navegación Superior */}
+      <div className="flex items-center">
+        <button
+          onClick={onBack}
+          className="group flex items-center gap-2 px-4 py-2 bg-white/50 hover:bg-white rounded-full text-brand-black/70 hover:text-brand-orange font-bold text-sm transition-all shadow-sm border border-white/60 hover:shadow-md"
+        >
+          <FaArrowLeft className="transition-transform group-hover:-translate-x-1" />
+          Volver a las mesas
+        </button>
       </div>
 
-      {/* Formulario para registrar abonos */}
-      <PaymentForm 
-        onAddPayment={onAddPayment} 
-        saldoPendiente={saldoPendiente}
-      />
+      {/* Tarjeta Hero de Resumen */}
+      <SummaryCard cuenta={cuenta} />
 
-      {/* Lista de abonos */}
-      <PaymentList 
-        abonos={cuenta.abonos} 
-        onDeletePayment={onDeletePayment}
-      />
+      {/* Dashboard Grid - Productos a la izquierda, Pagos a la derecha */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        
+        {/* Columna Izquierda: Gestión de Productos */}
+        <div className="flex flex-col gap-6">
+          <div className="bg-white/40 rounded-2xl p-1 border border-white/50">
+            <ProductForm onAddProduct={onAddProduct} />
+          </div>
+          <div className="bg-white/40 rounded-2xl p-1 border border-white/50 flex-1">
+            <ProductList 
+              productos={cuenta.productos} 
+              onDeleteProduct={onDeleteProduct}
+            />
+          </div>
+        </div>
+
+        {/* Columna Derecha: Gestión de Abonos/Pagos */}
+        <div className="flex flex-col gap-6">
+          <div className="bg-white/40 rounded-2xl p-1 border border-white/50">
+            <PaymentForm 
+              onAddPayment={onAddPayment} 
+              saldoPendiente={saldoPendiente}
+            />
+          </div>
+          <div className="bg-white/40 rounded-2xl p-1 border border-white/50 flex-1">
+            <PaymentList 
+              abonos={cuenta.abonos} 
+              onDeletePayment={onDeletePayment}
+            />
+          </div>
+        </div>
+
+      </div>
     </div>
   );
 };

@@ -1,1 +1,46 @@
 @import "tailwindcss";
+
+@theme {
+  /* Añadimos nuestra paleta personalizada al core de Tailwind */
+  --color-brand-orange: #FB8500;
+  --color-brand-black: #212529;
+  --color-brand-bone: #F4F1DE;
+}
+
+body {
+  /* Usamos el blanco hueso como base, pero con un gradiente radial sutil 
+     para que el glassmorfismo (efecto cristal) tenga algo que difuminar */
+  background-color: var(--color-brand-bone);
+  background-image: 
+    radial-gradient(at 10% 20%, hsla(28, 100%, 50%, 0.05) 0px, transparent 50%),
+    radial-gradient(at 90% 80%, hsla(28, 100%, 50%, 0.08) 0px, transparent 50%);
+  color: var(--color-brand-black);
+  min-height: 100vh;
+}
+
+/* Scrollbar personalizada para un estilo Glassmorfismo */
+@layer utilities {
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-brand-black/10 rounded-full;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    @apply bg-brand-black/20;
+  }
+}
+
+/* Creamos nuestras clases de diseño reutilizables */
+@layer components {
+  .glass-panel {
+    @apply bg-white/40 backdrop-blur-xl border border-white/60 shadow-[0_8px_32px_0_rgba(33,37,41,0.05)] rounded-2xl;
+  }
+  
+  .glass-header {
+    @apply bg-brand-bone/70 backdrop-blur-lg border-b border-white/50 shadow-sm;
+  }
+}

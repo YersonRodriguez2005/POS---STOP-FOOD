@@ -1,107 +1,109 @@
-import React from 'react';
-import { useState } from 'react';
-import { FaPlus, FaShoppingCart } from 'react-icons/fa';
+import React, { useState } from 'react';
+import { FaPlus, FaHamburger } from 'react-icons/fa';
 
 const ProductForm = ({ onAddProduct }) => {
   const [concepto, setConcepto] = useState('');
-  const [valorUnitario, setValorUnitario] = useState('');
   const [cantidad, setCantidad] = useState('1');
+  const [valorUnitarioDisplay, setValorUnitarioDisplay] = useState(''); // Lo que ve el usuario (ej: 15.000)
+  const [valorUnitarioReal, setValorUnitarioReal] = useState('');
+
+  // Función mágica para formatear
+  const handleCurrencyChange = (e) => {
+    // 1. Quitar todo lo que no sea número
+    const rawValue = e.target.value.replace(/\D/g, '');
+    
+    if (rawValue) {
+      // 2. Guardar el valor real puro
+      setValorUnitarioReal(rawValue);
+      // 3. Dar formato con puntos locales (Colombia usa puntos para miles)
+      const formattedValue = new Intl.NumberFormat('es-CO').format(parseInt(rawValue));
+      setValorUnitarioDisplay(formattedValue);
+    } else {
+      setValorUnitarioReal('');
+      setValorUnitarioDisplay('');
+    }
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    
-    // Validaciones
-    if (!concepto.trim()) {
-      alert('Por favor ingresa el nombre del producto');
-      return;
-    }
-    
-    if (!valorUnitario || parseFloat(valorUnitario) <= 0) {
-      alert('Por favor ingresa un valor unitario válido');
-      return;
-    }
-    
-    if (!cantidad || parseInt(cantidad) <= 0) {
-      alert('Por favor ingresa una cantidad válida');
+    if (!concepto.trim() || !valorUnitarioReal || parseFloat(valorUnitarioReal) <= 0 || !cantidad || parseInt(cantidad) <= 0) {
+      alert('Por favor verifica que todos los campos sean válidos');
       return;
     }
 
-    // Crear el producto
-    const producto = {
+    onAddProduct({
       concepto: concepto.trim(),
-      valorUnitario: parseFloat(valorUnitario),
+      valorUnitario: parseFloat(valorUnitarioReal),
       cantidad: parseInt(cantidad),
-    };
-
-    onAddProduct(producto);
+    });
     
-    // Limpiar formulario
     setConcepto('');
-    setValorUnitario('');
+    setValorUnitarioDisplay('');
+    setValorUnitarioReal('');
     setCantidad('1');
   };
 
   return (
-    <div className="bg-white rounded-lg shadow-md p-6 mb-6">
-      <h3 className="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
-        <FaShoppingCart className="text-green-600" />
-        Agregar Producto
+    <div className="p-5">
+      <h3 className="text-lg font-extrabold text-brand-black mb-5 flex items-center gap-2">
+        <div className="p-2 bg-brand-black/5 rounded-lg text-brand-black/70">
+          <FaHamburger className="text-sm" />
+        </div>
+        Añadir Producto
       </h3>
       
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label htmlFor="concepto" className="block text-sm font-medium text-gray-700 mb-1">
-            Producto / Concepto
+          <label className="block text-xs font-bold text-brand-black/70 mb-1.5 ml-1 uppercase tracking-wide">
+            Concepto
           </label>
           <input
             type="text"
-            id="concepto"
             value={concepto}
             onChange={(e) => setConcepto(e.target.value)}
-            placeholder="Ej: Arroz, Aceite, etc."
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent outline-none transition"
+            placeholder="Ej: Hamburguesa Sencilla"
+            className="w-full px-4 py-2.5 bg-white/60 border border-white/80 rounded-xl focus:bg-white focus:ring-4 focus:ring-brand-orange/15 focus:border-brand-orange outline-none transition-all duration-300 placeholder:text-brand-black/30 shadow-inner shadow-brand-black/5"
+            autoComplete="off"
           />
         </div>
         
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label htmlFor="valorUnitario" className="block text-sm font-medium text-gray-700 mb-1">
-              Valor Unitario
+            <label className="block text-xs font-bold text-brand-black/70 mb-1.5 ml-1 uppercase tracking-wide">
+              Precio Unit.
             </label>
-            <input
-              type="number"
-              id="valorUnitario"
-              value={valorUnitario}
-              onChange={(e) => setValorUnitario(e.target.value)}
-              placeholder="0"
-              min="0"
-              step="any"
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent outline-none transition"
-            />
+            <div className="relative">
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-brand-black/40 font-bold">$</span>
+              {/* Cambiamos a type text */}
+              <input
+                type="text" 
+                value={valorUnitarioDisplay}
+                onChange={handleCurrencyChange}
+                placeholder="0"
+                className="w-full pl-7 pr-4 py-2.5 bg-white/60 border border-white/80 rounded-xl focus:bg-white focus:ring-4 focus:ring-brand-orange/15 focus:border-brand-orange outline-none transition-all duration-300 placeholder:text-brand-black/30 shadow-inner shadow-brand-black/5"
+              />
+            </div>
           </div>
-          
           <div>
-            <label htmlFor="cantidad" className="block text-sm font-medium text-gray-700 mb-1">
-              Cantidad
+            <label className="block text-xs font-bold text-brand-black/70 mb-1.5 ml-1 uppercase tracking-wide">
+              Cant.
             </label>
             <input
               type="number"
-              id="cantidad"
               value={cantidad}
               onChange={(e) => setCantidad(e.target.value)}
-              placeholder="1"
               min="1"
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent outline-none transition"
+              className="w-full px-4 py-2.5 bg-white/60 border border-white/80 rounded-xl focus:bg-white focus:ring-4 focus:ring-brand-orange/15 focus:border-brand-orange outline-none transition-all duration-300 shadow-inner shadow-brand-black/5 text-center"
             />
           </div>
         </div>
         
         <button
           type="submit"
-          className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-200 flex items-center justify-center gap-2"
+          className="w-full bg-brand-black hover:bg-gray-800 text-brand-bone font-bold py-3 px-4 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-brand-black/20 active:scale-95 border border-white/10 mt-2"
         >
-          <FaPlus />
-          Agregar Producto
+          <FaPlus className="text-xs" />
+          Añadir a la cuenta
         </button>
       </form>
     </div>
